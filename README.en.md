@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-icd-rule-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-icd-rule-check-hero-en-light.webp" width="100%" alt="dsh-icd-rule-check: the plugin name and two value lines on the left; on the right one coded inpatient episode whose principal-diagnosis code column holds a diagnosis name rather than an ICD-10 code, and whose chief complaint shares no two-character run with the diagnosis names; below it the two findings, the severity ceiling and the skipped tally — the verdict stays with the coder">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-light.webp" width="100%" alt="dsh-icd-rule-check: the plugin name and two value lines on the left; on the right one coded inpatient episode whose principal-diagnosis code column holds a diagnosis name rather than an ICD-10 code, and whose chief complaint shares no two-character run with the diagnosis names; below it the two findings, the severity ceiling and the skipped tally — the verdict stays with the coder">
 </picture>
 
 # dsh-icd-rule-check
@@ -14,8 +14,8 @@ Current version `0.2.15`.
 A DeepSeek Harness checker for medical coders and quality-control staff: the rule pack quotes its public clauses verbatim, reports only literal differences against the cited clauses, and never decides compliance, assigns liability, looks a code up in a catalogue, or touches your original.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-icd-rule-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-icd-rule-check-flow-v5-light.svg" width="100%" alt="dsh-icd-rule-check structure: one coded episode on the left (field names are the locator), twelve rules on three evidence shelves in the middle — direct capped at error, derived-from-principle at warn, institutional-configuration at info; two lists, issues[] and skipped[], leave to the reviewer — differences only, no catalogue lookup, the original is never modified">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-flow-v5-light.svg" width="100%" alt="dsh-icd-rule-check structure: one coded episode on the left (field names are the locator), twelve rules on three evidence shelves in the middle — direct capped at error, derived-from-principle at warn, institutional-configuration at info; two lists, issues[] and skipped[], leave to the reviewer — differences only, no catalogue lookup, the original is never modified">
 </picture>
 
 Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
@@ -119,7 +119,7 @@ coded inpatient episode (JSON · YAML) ──icd_rule_check──▶ rule pack I
 
 ### Examples
 
-![dsh-icd-rule-check: real terminal run](docs/assets/dsh-icd-rule-check-demo.gif)
+![dsh-icd-rule-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

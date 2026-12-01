@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-icd-rule-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-icd-rule-check-hero-en-light.webp" width="100%" alt="dsh-icd-rule-check: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर एक कूटबद्ध इनपेशेंट प्रकरण जिसके मुख्य निदान कॉलम में ICD-10 कूट की जगह निदान का नाम है और मुख्य शिकायत निदान नामों से दो अक्षर भी साझा नहीं करती; नीचे दो अंतर, गंभीरता की सीमा और skipped की गिनती — निर्णय कोडर के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-light.webp" width="100%" alt="dsh-icd-rule-check: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर एक कूटबद्ध इनपेशेंट प्रकरण जिसके मुख्य निदान कॉलम में ICD-10 कूट की जगह निदान का नाम है और मुख्य शिकायत निदान नामों से दो अक्षर भी साझा नहीं करती; नीचे दो अंतर, गंभीरता की सीमा और skipped की गिनती — निर्णय कोडर के पास रहता है">
 </picture>
 
 # dsh-icd-rule-check
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-icd-rule-check
 `dsh-icd-rule-check` एक कूटबद्ध इनपेशेंट प्रकरण पढ़ता है — मुख्य निदान, अन्य निदान, मुख्य शल्य-प्रक्रिया, अन्य शल्य-प्रक्रियाएँ और प्रवेश-स्थिति कूट — और उसी प्रकरण की संरचना तथा आंतरिक संबंधों की जाँच करता है: क्या प्रत्येक निदान कूट ICD-10 रूप में है और प्रत्येक शल्य-प्रक्रिया कूट ICD-9-CM-3 रूप में (रूप-जाँच से पहले † / * चिह्न हटा दिए जाते हैं), क्या वही निदान कूट दो बार सूचीबद्ध नहीं है, क्या किसी एस्टरिस्क कूट का उसका डैगर साथी उसी प्रकरण में मौजूद है, क्या मुख्य निदान भरा गया है, और प्रत्येक जाँच के लिए आवश्यक क्षेत्र भरे हैं या नहीं। आप मूल सामग्री देते हैं (JSON या YAML; Excel को पहले JSON/YAML में बदला जा सकता है, चैट में भी यदि प्लेटफ़ॉर्म समर्थन दे) और यह अंतरों की सूची लौटाता है। यह अनुपालन का निर्णय नहीं देता, उत्तरदायित्व नहीं ठहराता, समीक्षक का स्थान नहीं लेता, कूट-सूची में कूट नहीं खोजता और मूल कभी नहीं बदलता।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-icd-rule-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-icd-rule-check-flow-v5-light.svg" width="100%" alt="dsh-icd-rule-check की संरचना: बाईं ओर एक कूटबद्ध प्रकरण (फ़ील्ड नाम ही locator हैं); बीच में बारह नियम तीन साक्ष्य-स्तरों पर — direct की सीमा error, derived-from-principle की सीमा warn, institutional-configuration की सीमा info; दाईं ओर issues[] और skipped[] दोनों सूचियाँ समीक्षक तक पहुँचती हैं — केवल अंतर, कोई कूट-सूची खोज नहीं, मूल कभी नहीं बदलता">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-flow-v5-light.svg" width="100%" alt="dsh-icd-rule-check की संरचना: बाईं ओर एक कूटबद्ध प्रकरण (फ़ील्ड नाम ही locator हैं); बीच में बारह नियम तीन साक्ष्य-स्तरों पर — direct की सीमा error, derived-from-principle की सीमा warn, institutional-configuration की सीमा info; दाईं ओर issues[] और skipped[] दोनों सूचियाँ समीक्षक तक पहुँचती हैं — केवल अंतर, कोई कूट-सूची खोज नहीं, मूल कभी नहीं बदलता">
 </picture>
 
-![dsh-icd-rule-check का असली टर्मिनल रन](docs/assets/dsh-icd-rule-check-demo.gif)
+![dsh-icd-rule-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-icd-rule-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-icd-rule-check-hero-en-light.webp" width="100%" alt="dsh-icd-rule-check: el nombre y dos frases de valor a la izquierda; a la derecha, un episodio codificado de ingreso cuya columna de código de diagnóstico principal contiene un nombre de diagnóstico en lugar de un código ICD-10, y cuya queja principal no comparte dos caracteres con los nombres de los diagnósticos; debajo, los dos hallazgos, el tope de gravedad y el recuento de skipped — el veredicto queda con el codificador">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-light.webp" width="100%" alt="dsh-icd-rule-check: el nombre y dos frases de valor a la izquierda; a la derecha, un episodio codificado de ingreso cuya columna de código de diagnóstico principal contiene un nombre de diagnóstico en lugar de un código ICD-10, y cuya queja principal no comparte dos caracteres con los nombres de los diagnósticos; debajo, los dos hallazgos, el tope de gravedad y el recuento de skipped — el veredicto queda con el codificador">
 </picture>
 
 # dsh-icd-rule-check
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-icd-rule-check
 `dsh-icd-rule-check` lee un episodio de hospitalización codificado —el diagnóstico principal, los otros diagnósticos, el procedimiento principal, los otros procedimientos y los códigos de circunstancia de ingreso— y comprueba la estructura y las referencias internas de ese mismo episodio: que cada código de diagnóstico tenga forma ICD-10 y cada código de procedimiento forma ICD-9-CM-3 (los marcadores † / * se retiran antes de la comprobación de forma), que el mismo código de diagnóstico no se liste dos veces, que un código de asterisco tenga su código de daga pareja en el mismo episodio, que haya un diagnóstico principal y que estén rellenos los campos que cada comprobación necesita. Usted entrega el material original (JSON o YAML; Excel puede convertirse antes a JSON/YAML, en el chat si la plataforma lo permite) y recibe una lista de diferencias. No decide cumplimiento, no atribuye responsabilidad, no sustituye al revisor, no busca códigos en un catálogo y nunca modifica el original.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-icd-rule-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-icd-rule-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-icd-rule-check: a la izquierda un episodio codificado (los nombres de campo son el locator); en el centro, doce reglas en tres estantes de evidencia — direct con tope error, derived-from-principle con tope warn, institutional-configuration con tope info; a la derecha, las listas issues[] y skipped[] llegan al revisor — solo diferencias, sin consultar catálogos, el original nunca se modifica">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-icd-rule-check: a la izquierda un episodio codificado (los nombres de campo son el locator); en el centro, doce reglas en tres estantes de evidencia — direct con tope error, derived-from-principle con tope warn, institutional-configuration con tope info; a la derecha, las listas issues[] y skipped[] llegan al revisor — solo diferencias, sin consultar catálogos, el original nunca se modifica">
 </picture>
 
-![dsh-icd-rule-check: ejecución real de terminal](docs/assets/dsh-icd-rule-check-demo.gif)
+![dsh-icd-rule-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 
