@@ -7,7 +7,7 @@
 
 # dsh-icd-rule-check
 
-Current version `0.2.15`.
+Current version `0.2.16`.
 
 **Check one coded inpatient episode for ICD-10 and ICD-9-CM-3 code form, duplicates, dagger/asterisk pairing and field completeness — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -18,7 +18,7 @@ A DeepSeek Harness checker for medical coders and quality-control staff: the rul
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-flow-v5-light.svg" width="100%" alt="dsh-icd-rule-check structure: one coded episode on the left (field names are the locator), twelve rules on three evidence shelves in the middle — direct capped at error, derived-from-principle at warn, institutional-configuration at info; two lists, issues[] and skipped[], leave to the reviewer — differences only, no catalogue lookup, the original is never modified">
 </picture>
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
