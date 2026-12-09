@@ -76,6 +76,7 @@ async function readMaterial(file: string | undefined, material: string | undefin
 export function apply(ctx: Context, config: ConfigShape): () => void {
   return ctx.tools.register(
     defineTool({
+      deferLoading: true,
       name: TOOL_NAME,
       description:
         'ICD 合并编码与星剑号配对提示（依据 GB/T 14396-2016 与公开的 ICD 使用说明，仅提示差异，不作出定性结论）本工具只列出材料与所引条款之间的字面差异，供人工复核，不作出任何定性结论。' +
