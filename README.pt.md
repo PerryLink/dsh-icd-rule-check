@@ -11,7 +11,7 @@
 
 Um verificador do DeepSeek Harness para codificadores médicos e controle de qualidade: o pacote de regras cita textualmente suas cláusulas públicas, relata apenas diferenças literais frente às cláusulas citadas, e nunca decide conformidade, não atribui responsabilidade, não procura códigos num catálogo nem toca no seu original.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
