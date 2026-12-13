@@ -1,5 +1,5 @@
 // Five-language README sync gate (A mode: the Chinese main is the source and
-// README.en.md mirrors it). Every README must carry the same number of `## `
+// README-en.md mirrors it). Every README must carry the same number of `## `
 // sections, state the published install command, and contain every
 // configuration-table key. Section headings may be translated; README.md
 // (Chinese) is the source of truth. The dotted es/pt/hi files are not listed
@@ -9,7 +9,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README.en.md']
+const FILES = ['README.md', 'README-en.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-icd-rule-check'
 
 const failures = []
