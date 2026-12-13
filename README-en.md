@@ -7,7 +7,7 @@
 
 # dsh-icd-rule-check
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Check one coded inpatient episode for ICD-10 and ICD-9-CM-3 code form, duplicates, dagger/asterisk pairing and field completeness — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -119,9 +119,9 @@ coded inpatient episode (JSON · YAML) ──icd_rule_check──▶ rule pack I
 
 ### Examples
 
-![dsh-icd-rule-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-demo.gif)
+![dsh-icd-rule-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 

@@ -45,9 +45,9 @@ dsh plugin --profile <name> add dsh-icd-rule-check
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-icd-rule-check: à esquerda um episódio codificado (os nomes de campo são o locator); ao centro, doze regras em três prateleiras de evidência — direct com teto error, derived-from-principle com teto warn, institutional-configuration com teto info; à direita, as listas issues[] e skipped[] chegam ao revisor — apenas diferenças, sem consultar catálogos, o original nunca é alterado">
 </picture>
 
-![dsh-icd-rule-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-demo.gif)
+![dsh-icd-rule-check: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 

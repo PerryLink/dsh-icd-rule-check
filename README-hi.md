@@ -45,9 +45,9 @@ dsh plugin --profile <name> add dsh-icd-rule-check
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-flow-v5-light.svg" width="100%" alt="dsh-icd-rule-check की संरचना: बाईं ओर एक कूटबद्ध प्रकरण (फ़ील्ड नाम ही locator हैं); बीच में बारह नियम तीन साक्ष्य-स्तरों पर — direct की सीमा error, derived-from-principle की सीमा warn, institutional-configuration की सीमा info; दाईं ओर issues[] और skipped[] दोनों सूचियाँ समीक्षक तक पहुँचती हैं — केवल अंतर, कोई कूट-सूची खोज नहीं, मूल कभी नहीं बदलता">
 </picture>
 
-![dsh-icd-rule-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-demo.gif)
+![dsh-icd-rule-check का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 
