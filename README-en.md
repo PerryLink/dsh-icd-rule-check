@@ -7,7 +7,7 @@
 
 # dsh-icd-rule-check
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Check one coded inpatient episode for ICD-10 and ICD-9-CM-3 code form, duplicates, dagger/asterisk pairing and field completeness — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -273,6 +273,15 @@ The clauses that are quoted come from the Quality specification for filling in t
 2. **The asterisk form's standing depends on the catalogue version.** The national clinical version and the insurance version treat it differently, so `IC-004` is a switch rather than a rule.
 
 The full clause-verification record (including sources checked and then dropped) is in `rules/evidence/`.
+
+## What it does not do
+
+- **It does not issue findings of fact.** It lists only the differences it can point to inside the material, together with the basis it cites; it does not decide compliance, assign liability, or replace the reviewer. It does not look codes up, judge whether a code matches the diagnosis or procedure, or act as an encoder. The conclusion stays with coders and medical-record quality staff.
+- **It does not go online, call a model, or upload the material.** All checking happens locally (pure ESM, no network requests, no telemetry); the material never leaves your machine.
+- **It does not modify the source material.** The tool only reads the text you hand it; the original is never written, moved, or overwritten.
+- **Its rules cover only the clauses declared in the rule pack.** This pack implements 12 rules, IC-001–IC-012; anything the rules do not cover is not judged, a clean result is not proof of absence, and every check that could not run is listed in `skipped` with its reason. It performs structural checks only — code form (ICD-10 / ICD-9-CM-3), duplicates, dagger/asterisk pairing, field completeness. Looking a code up needs a licensed, version-matched code table, which this package does not ship.
+- **It accepts JSON/YAML input only.** It does not parse Excel, Word, PDF, or scanned pages, and does no OCR; convert Excel to JSON/YAML first. Input it cannot parse is reported as such, never guessed at.
+- **It does not promise to replace professional judgement.** An empty `issues` list is not a pass; read `issues` together with `skipped`, then apply the judgement of coders and medical-record quality staff.
 
 ## Compatibility
 

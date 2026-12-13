@@ -7,6 +7,8 @@
 
 # dsh-icd-rule-check
 
+Versão atual `0.2.21`.
+
 **Verifique a forma ICD-10 e ICD-9-CM-3, duplicatas, o emparelhamento punhal/asterisco e a completude dos campos de um episódio codificado — e receba uma lista do que está inconsistente, onde e o que corrigir.**
 
 Um verificador do DeepSeek Harness para codificadores médicos e controle de qualidade: o pacote de regras cita textualmente suas cláusulas públicas, relata apenas diferenças literais frente às cláusulas citadas, e nunca decide conformidade, não atribui responsabilidade, não procura códigos num catálogo nem toca no seu original.
@@ -271,6 +273,15 @@ As cláusulas citadas vêm da Especificação de qualidade para o preenchimento 
 2. **A posição da forma asterisco depende da versão do catálogo.** A versão clínica nacional e a versão do seguro tratam-na de forma diferente, por isso `IC-004` é um interruptor e não uma regra.
 
 O registo completo de verificação de cláusulas (incluindo fontes verificadas e depois descartadas) está em `rules/evidence/`.
+
+## O que ele não faz
+
+- **Não emite juízos de fato.** Apenas enumera as divergências que consegue apontar dentro do material e a base que cita; não dita conformidade, não atribui responsabilidade nem substitui o revisor. Não consulta catálogos de códigos, não julga se um código corresponde ao diagnóstico ou ao procedimento nem atua como codificador. A conclusão fica com codificadores e pessoal de controlo de qualidade de registos clínicos.
+- **Não acede à rede, não chama nenhum modelo nem envia o material.** Toda a verificação acontece localmente (ESM puro, sem pedidos de rede nem telemetria); o material não sai da sua máquina.
+- **Não modifica o material original.** A ferramenta apenas lê o texto que você entrega; o original nunca é escrito, movido ou substituído.
+- **As suas regras cobrem apenas as cláusulas declaradas no pacote de regras.** Este pacote implementa 12 regras, IC-001–IC-012; o que as regras não cobrem não é julgado, um resultado limpo não prova ausência e cada verificação que não pôde ser executada é listada em `skipped` com o motivo. Faz apenas verificações estruturais: forma do código (ICD-10 / ICD-9-CM-3), duplicados, emparelhamento punhal/asterisco e completude de campos. Consultar um código exige uma tabela licenciada e com a mesma versão, que este pacote não inclui.
+- **Aceita apenas entrada JSON/YAML.** Não analisa Excel, Word, PDF ou páginas digitalizadas nem faz OCR; converta primeiro o Excel em JSON/YAML. O que não consegue analisar é relatado como tal, nunca adivinhado.
+- **Não promete substituir o juízo profissional.** Uma lista `issues` vazia não equivale a aprovação; leia `issues` junto com `skipped` e aplique o juízo de codificadores e pessoal de controlo de qualidade de registos clínicos.
 
 ## Compatibilidade
 

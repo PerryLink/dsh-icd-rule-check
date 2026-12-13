@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.21] - 2026-12-13
+
+### Changed
+
+- README: add an explicit boundary section (`## 它不做什么` / `## What it does not do` / `## Lo que no hace` / `## O que ele não faz` / `## यह क्या नहीं करता`) in all five languages — no compliance/legal/audit verdict, no network access or model calls, source material stays read-only, rules cover only the clauses declared in the pack with unexecuted checks reported in `skipped`, and JSON/YAML-only input without OCR. No code/API change.
+
 ## [0.2.20] - 2026-12-13
 
 ### Changed
