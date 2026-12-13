@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-zh-light.webp" width="100%" alt="dsh-icd-rule-check 配图：左列是插件名与两行价值句；右侧是一份住院病案首页编码记录——主要诊断栏填的是诊断名称而不是 ICD-10 编码，主诉与诊断名称没有两字以上重叠；下方差异清单列出 IC-001 与 IC-008 两条，并注明严重级封顶与 skipped 条数，结论留给编码员">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png" width="100%" alt="dsh-icd-rule-check 真实工具结果卡片：DeepSeek Harness Web UI 中 icd_rule_check 工具调用展开后的输入参数与输出核对报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>icd_rule_check</code> 工具结果的真实渲染——输入为病案首页编码记录文件路径，输出为工具真实返回的 Markdown 核对报告（1 条 error、1 条 info、10 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-icd-rule-check
 
-当前版本 `0.2.21`。
+当前版本 `0.2.22`。
 
 **逐份核对 ICD-10 诊断编码与 ICD-9-CM-3 手术操作编码的形态、重复、剑号/星号配对与字段完整性——输出「哪一行、哪一栏、差什么」的清单。**
 
@@ -83,7 +82,7 @@ dsh plugin --profile <name> add dsh-icd-rule-check
    node samples/quickstart/run.mjs --check
    ```
 
-   样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，运行截图见 `docs/assets/quickstart.png`。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画、结构图用手写 SVG 画——可重复执行；旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero 与 flow-v5 结构图（各含深浅双版）。
+   真实截图 `docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png` 为 DSH v0.3.0-rc.1 Web UI 对 `icd_rule_check` 工具结果的真实渲染（会话由真实工具输出构造成 fixture，在隔离 `DSH_HOME` 中采集，2026-12-13）；样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`。其余配图（结构图、程序化 hero 横幅、演示图）仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成，可重复执行。
 
 **卸载**：`dsh plugin --profile <name> remove dsh-icd-rule-check`（或从 profile patch 删掉该行）。
 
@@ -326,7 +325,7 @@ node ../scripts/sync-shared.mjs dsh-icd-rule-check   # 从 ../_shared 刷新 src
 | `rules/evidence/` | 每条引文的条款核验记录 |
 | `tests/fixtures/<RULE>/` | 每条规则配对的合规/违规夹具 |
 
-README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow 画 hero、手写 SVG 画结构图），可重复执行；本插件无 UI，hero 为病案首页编码记录示意图（中英 × 深浅四版），结构图为按依据封顶的证据阶梯（深浅双版，图内仅命令面 token）。
+README 的 hero 已换成真实截图（见上）；结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow 画旧 hero 横幅、手写 SVG 画结构图），可重复执行；结构图为按依据封顶的证据阶梯（深浅双版，图内仅命令面 token）。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `icd`, `rule`
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-light.webp" width="100%" alt="dsh-icd-rule-check: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर एक कूटबद्ध इनपेशेंट प्रकरण जिसके मुख्य निदान कॉलम में ICD-10 कूट की जगह निदान का नाम है और मुख्य शिकायत निदान नामों से दो अक्षर भी साझा नहीं करती; नीचे दो अंतर, गंभीरता की सीमा और skipped की गिनती — निर्णय कोडर के पास रहता है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png" width="100%" alt="dsh-icd-rule-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में icd_rule_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट जाँच रिपोर्ट के साथ">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>icd_rule_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में कूटबद्ध इनपेशेंट रिकॉर्ड का पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (1 error, 1 info, 10 जाँचें नहीं चलीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-icd-rule-check
 
-वर्तमान संस्करण `0.2.21`।
+वर्तमान संस्करण `0.2.22`।
 
 **एक कोडित इनपेशेंट प्रकरण के ICD-10 और ICD-9-CM-3 कूट-रूप, दोहराव, डैगर/एस्टरिस्क युग्मन और फ़ील्ड पूर्णता की जाँच करें — और पाएँ कि क्या असंगत है, कहाँ है और क्या सुधारना है।**
 
@@ -83,7 +82,7 @@ dsh plugin --profile <name> add dsh-icd-rule-check
    node samples/quickstart/run.mjs --check
    ```
 
-   नमूना इनपुट `samples/quickstart/input/` में, अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में और चलाने का स्क्रीनशॉट `docs/assets/quickstart.png` में है। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनते हैं (hero के लिए Pillow, संरचना चित्र के लिए हाथ से लिखा SVG) और स्क्रिप्ट दोबारा चलाई जा सकती है; पुराना एकल-स्किन फ़्लो चित्र और डेमो छवियाँ बाहरी लिंक के लिए `docs/assets/` में बनी रहती हैं, जबकि README केवल नए hero और flow-v5 संरचना चित्रों को संदर्भित करते हैं, दोनों हल्के और गहरे रूप में।
+   वास्तविक स्क्रीनशॉट `docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png` DSH v0.3.0-rc.1 Web UI द्वारा `icd_rule_check` टूल-परिणाम का रेंडर है (सत्र वास्तविक टूल-आउटपुट से बने fixture से लोड हुआ और अलग `DSH_HOME` में कैप्चर किया गया, 2026-12-13); नमूना इनपुट `samples/quickstart/input/` में और अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में है। शेष चित्र (संरचना आरेख, प्रोग्रामेटिक hero बैनर, डेमो) अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं और दोबारा चलाए जा सकते हैं।
 
 **अनइंस्टॉल**: `dsh plugin --profile <name> remove dsh-icd-rule-check` (या प्रोफ़ाइल पैच से वह पंक्ति हटाएँ)।
 
@@ -337,7 +336,7 @@ node ../scripts/sync-shared.mjs dsh-icd-rule-check   # ../_shared से src/sha
 | `rules/evidence/` | प्रत्येक उद्धरण का खंड-सत्यापन रिकॉर्ड |
 | `tests/fixtures/<RULE>/` | प्रति नियम युग्मित अनुरूप/उल्लंघन फ़िक्स्चर |
 
-README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनते हैं (hero Pillow से, संरचना चित्र हाथ से लिखे SVG से) और दोबारा चलाए जा सकते हैं; इस प्लगइन में UI नहीं है, इसलिए hero एक कूटबद्ध इनपेशेंट रिकॉर्ड का चित्र है (चीनी/अंग्रेज़ी × हल्का/गहरा) और संरचना चित्र साक्ष्य-सीढ़ी है जिसकी सीमाएँ हर नियम के आधार का पालन करती हैं (हल्का और गहरा, केवल कमांड-सतह टोकन)।
+README का **hero अब वास्तविक स्क्रीनशॉट है** (ऊपर देखें); संरचना आरेख अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनता है (Pillow पुराना hero बैनर, हाथ से लिखा SVG संरचना आरेख) और दोबारा चलाया जा सकता है; संरचना आरेख साक्ष्य-सीढ़ी है जिसकी सीमाएँ हर नियम के आधार का पालन करती हैं (हल्का और गहरा, केवल कमांड-सतह टोकन)।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `icd`, `rule`
 

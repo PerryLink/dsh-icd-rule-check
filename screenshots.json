@@ -12,5 +12,38 @@
     "alt": "Animated dsh-icd-rule-check terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-icd-rule-check real tool-result card: the icd_rule_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the icd_rule_check tool result from a fixture session built with the plugin's real output (1 error, 1 info on the shipped IC-001 sample, 10 checks skipped). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T12:26:14.969Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-i/toolview-icd-20261213/session.v4.jsonl",
+    "session_id": "toolview-icd-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-i/scripts/capture-real-i.mjs <token-url-file> fixtures-i/plan-icd.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"icd_rule_check\"]",
+      "card_state_ok": "[data-tool=\"icd_rule_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"icd_rule_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call (icd_rule_check) run on the repo's shipped IC-001-unsafe.json quickstart sample; the capture targets its single [data-tool=\"icd_rule_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"icd_rule_check\", the absolute sample path and the real Markdown report starting with \"# dsh-icd-rule-check 检查结果\"",
+      "output contains \"统计：错误 1 · 提示 0 · 参考 1\", \"### error（1 条）\" and \"### info（1 条）\"",
+      "output contains \"`IC-001` [急性心肌梗死 · 字段 主要诊断] 诊断编码「急性心肌梗死」不符合 ICD-10 形式\"",
+      "output contains \"`IC-008` [字段 chiefComplaint]\" with the real chief-complaint finding",
+      "page contains the real final assistant summary \"核对完成：共 2 条提示（error 1 / warn 0 / info 1），另有 10 项检查未执行。\"",
+      "zero page errors; viewport 1440x900; PNG 115,232 B <= 400 KB",
+      "PNG sha256 equals the committed docs/assets copy (6389cd609097e1ad68f4400973ce08a3d2a62ad4386425d665845a501c823575)"
+    ],
+    "image_sha256": "6389cd609097e1ad68f4400973ce08a3d2a62ad4386425d665845a501c823575",
+    "image_bytes": 115232
   }
 ]

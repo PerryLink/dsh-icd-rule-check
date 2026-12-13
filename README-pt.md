@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-hero-en-light.webp" width="100%" alt="dsh-icd-rule-check: o nome e duas frases de valor à esquerda; à direita, um episódio de internamento codificado cuja coluna de código de diagnóstico principal contém um nome de diagnóstico em vez de um código ICD-10, e cuja queixa principal não partilha dois caracteres com os nomes dos diagnósticos; abaixo, os dois achados, o teto de gravidade e a contagem de skipped — o veredito fica com o codificador">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-icd-rule-check: a chamada icd_rule_check expandida na interface web do DeepSeek Harness, com os seus argumentos de entrada e o relatório de saída">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representação da interface web do resultado de <code>icd_rule_check</code> — o caminho do registo de episódio codificado como entrada e o relatório Markdown real da ferramenta como saída (1 error, 1 info, 10 verificações não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-icd-rule-check
 
-Versão atual `0.2.21`.
+Versão atual `0.2.22`.
 
 **Verifique a forma ICD-10 e ICD-9-CM-3, duplicatas, o emparelhamento punhal/asterisco e a completude dos campos de um episódio codificado — e receba uma lista do que está inconsistente, onde e o que corrigir.**
 
@@ -83,7 +82,7 @@ dsh plugin --profile <name> add dsh-icd-rule-check
    node samples/quickstart/run.mjs --check
    ```
 
-   A entrada do exemplo está em `samples/quickstart/input/`, a saída esperada em `samples/quickstart/expected/result.json` e a captura de execução em `docs/assets/quickstart.png`. As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para o banner hero, SVG escrito à mão para o diagrama de estrutura) e o script pode ser reexecutado; o diagrama de fluxo antigo de uma só pele e as imagens de demonstração ficam em `docs/assets/` para ligações externas, enquanto os README só referenciam o novo hero e o diagrama de estrutura flow-v5, cada um em claro e escuro.
+   A captura real `docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png` é a representação da interface web do DSH v0.3.0-rc.1 do resultado de `icd_rule_check` (a sessão é um fixture construído a partir da saída real da ferramenta e capturado num `DSH_HOME` isolado, 2026-12-13); a entrada do exemplo está em `samples/quickstart/input/` e a saída esperada em `samples/quickstart/expected/result.json`. As restantes imagens (diagrama de estrutura, banner hero programático, demo) continuam a ser geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) e podem ser reexecutadas.
 
 **Desinstalar**: `dsh plugin --profile <name> remove dsh-icd-rule-check` (ou remova a linha do patch de perfil).
 
@@ -337,7 +336,7 @@ O pacote de regras é dado, não código: substituir `rules/*.yaml` troca o conj
 | `rules/evidence/` | registo de verificação de cada citação |
 | `tests/fixtures/<RULE>/` | fixtures conformes/violadoras emparelhadas por regra |
 
-As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow desenha o hero e SVG escrito à mão o diagrama de estrutura) e podem ser reexecutadas; este plugin não tem UI, por isso o hero é uma ilustração de um registo de episódio codificado (chinês/inglês × claro/escuro) e o diagrama de estrutura é uma escada de evidência cujos tetos seguem a base de cada regra (claro e escuro, apenas tokens da superfície de comandos).
+O **hero do README é agora uma captura real** (ver acima); o diagrama de estrutura continua a ser gerado por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow desenha o banner hero antigo, SVG escrito à mão o diagrama de estrutura) e pode ser reexecutado; o diagrama de estrutura continua a ser uma escada de evidência cujos tetos seguem a base de cada regra (claro e escuro, apenas tokens da superfície de comandos).
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `icd`, `rule`
 
