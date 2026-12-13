@@ -6,7 +6,7 @@
 
 # dsh-icd-rule-check
 
-Current version `0.2.22`.
+Current version `0.2.23`.
 
 **Check one coded inpatient episode for ICD-10 and ICD-9-CM-3 code form, duplicates, dagger/asterisk pairing and field completeness — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -211,7 +211,7 @@ Check that `main` resolves to `lib/index.mjs` and that `pnpm run build` produced
 <details>
 <summary><code>dsh plugin add</code> refuses the package as incompatible. What are my options?</summary>
 
-The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-icd-rule-check@0.1.0 --dsh-version <runtime> --accept-risk`. Peer compatibility in practice is enforced by the runtime at install time.
+The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-icd-rule-check@<version> --dsh-version <runtime> --accept-risk`. Peer compatibility in practice is enforced by the runtime at install time.
 
 </details>
 
@@ -297,7 +297,7 @@ The full clause-verification record (including sources checked and then dropped)
 - **A code you know is valid is reported as malformed.** `IC-001` checks form only; if your catalogue uses a spelling outside `^[A-Z][0-9]{2}(\.[0-9A-Z]{1,4})?$`, change the pattern in the rule pack.
 - **`IC-008` fires on a clinically sensible record.** It compares a chief complaint against diagnosis *names* by literal fragment, which is a string operation, not a coding judgement. Add the name you use or disable the rule.
 - **The plugin installs but the tool never appears.** Check that `main` resolves to `lib/index.mjs` and that `pnpm run build` produced it; a wrong `main` makes the loader skip the entry silently.
-- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-icd-rule-check@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-icd-rule-check@<version> --dsh-version <runtime> --accept-risk`
 - **`check` reports `manifest-peers` as failed.** The static checker compares against a hard-coded peer range that predates the 0.2 line. The runtime enforces peer compatibility at install time, so the declared range is the correct one; this is a known upstream issue in `dsh-plugin-dev`.
 
 ## Ecosystem and quality

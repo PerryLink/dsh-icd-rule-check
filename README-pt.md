@@ -6,7 +6,7 @@
 
 # dsh-icd-rule-check
 
-Versão atual `0.2.22`.
+Versão atual `0.2.23`.
 
 **Verifique a forma ICD-10 e ICD-9-CM-3, duplicatas, o emparelhamento punhal/asterisco e a completude dos campos de um episódio codificado — e receba uma lista do que está inconsistente, onde e o que corrigir.**
 
@@ -211,7 +211,7 @@ Confirme que `main` resolve para `lib/index.mjs` e que `pnpm run build` o gerou;
 <details>
 <summary><code>dsh plugin add</code> recusa o pacote como incompatível. Que opções tenho?</summary>
 
-A faixa de peers cobre `0.1.x` e `0.2.x`; se o seu runtime ficar fora dela, conceda uma isenção explícita: `dsh plugin --profile <name> allow-version dsh-icd-rule-check@0.1.0 --dsh-version <runtime> --accept-risk`. Na prática, a compatibilidade de peers é aplicada pelo runtime na instalação.
+A faixa de peers cobre `0.1.x` e `0.2.x`; se o seu runtime ficar fora dela, conceda uma isenção explícita: `dsh plugin --profile <name> allow-version dsh-icd-rule-check@<version> --dsh-version <runtime> --accept-risk`. Na prática, a compatibilidade de peers é aplicada pelo runtime na instalação.
 
 </details>
 
@@ -297,7 +297,7 @@ O registo completo de verificação de cláusulas (incluindo fontes verificadas 
 - **Um código que sabe válido é reportado como mal formado.** `IC-001` verifica apenas a forma; se o seu catálogo usa uma grafia fora de `^[A-Z][0-9]{2}(\.[0-9A-Z]{1,4})?$`, mude o padrão no pacote de regras.
 - **`IC-008` dispara num registo clinicamente sensato.** Compara a queixa principal com os **nomes** de diagnóstico por fragmento literal, o que é uma operação de cadeias, não um juízo de codificação. Acrescente o nome que usa ou desative a regra.
 - **O plugin instala mas a ferramenta não aparece.** Confirme que `main` resolve para `lib/index.mjs` e que `pnpm run build` o gerou; um `main` errado faz o carregador ignorar a entrada em silêncio.
-- **`dsh plugin add` recusa o pacote por incompatibilidade.** A faixa de peers cobre `0.1.x` e `0.2.x`; se o seu runtime ficar fora dela, conceda uma isenção explícita: `dsh plugin --profile <name> allow-version dsh-icd-rule-check@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` recusa o pacote por incompatibilidade.** A faixa de peers cobre `0.1.x` e `0.2.x`; se o seu runtime ficar fora dela, conceda uma isenção explícita: `dsh plugin --profile <name> allow-version dsh-icd-rule-check@<version> --dsh-version <runtime> --accept-risk`
 - **`check` informa `manifest-peers` como falha.** O verificador estático compara com um intervalo de peers codificado anterior à linha 0.2; o runtime aplica a compatibilidade na instalação, por isso o intervalo declarado é o correto. É um problema conhecido do `dsh-plugin-dev`.
 
 ## Ecossistema e qualidade

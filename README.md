@@ -6,7 +6,7 @@
 
 # dsh-icd-rule-check
 
-当前版本 `0.2.22`。
+当前版本 `0.2.23`。
 
 **逐份核对 ICD-10 诊断编码与 ICD-9-CM-3 手术操作编码的形态、重复、剑号/星号配对与字段完整性——输出「哪一行、哪一栏、差什么」的清单。**
 
@@ -211,7 +211,7 @@ dsh plugin --profile <name> add dsh-icd-rule-check
 <details>
 <summary>安装时被判版本不兼容，怎么办？</summary>
 
-peer 范围覆盖 `0.1.x` 与 `0.2.x`；若你的运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-icd-rule-check@0.1.0 --dsh-version <runtime> --accept-risk`。安装期的 peer 校验以运行时为准。
+peer 范围覆盖 `0.1.x` 与 `0.2.x`；若你的运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-icd-rule-check@<version> --dsh-version <runtime> --accept-risk`。安装期的 peer 校验以运行时为准。
 
 </details>
 
@@ -286,7 +286,7 @@ admissionCondition:
 - **一个已知有效的编码被报形式不符。** `IC-001` 只核对形式；若目录使用 `^[A-Z][0-9]{2}(\.[0-9A-Z]{1,4})?$` 之外的拼写，请在规则包里改这条模式。
 - **`IC-008` 在临床上合理的记录上触发。** 它按字面片段比较主诉与诊断**名称**，这是字符串操作，不是编码判断。补上你实际使用的名称，或停用该规则。
 - **插件装上了但工具不出现。** 确认 `main` 指向 `lib/index.mjs` 且 `pnpm run build` 已生成该文件；`main` 写错会让加载器静默跳过该条目。
-- **`dsh plugin add` 以不兼容为由拒绝。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-icd-rule-check@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` 以不兼容为由拒绝。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-icd-rule-check@<version> --dsh-version <runtime> --accept-risk`
 - **`check` 报 `manifest-peers` 失败。** 静态检查器比对的是一份早于 0.2 世代的硬编码 peer 范围；安装期的 peer 校验以运行时为准，声明的范围才是正确的。这是 `dsh-plugin-dev` 的已知上游问题。
 
 ## 生态与质量
