@@ -14,17 +14,17 @@
     "illustrative": true
   },
   {
-    "path": "docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png",
+    "path": "docs/assets/dsh-icd-rule-check-tool-card-2026-12-14.png",
     "kind": "tool-result-card",
     "alt": "dsh-icd-rule-check real tool-result card: the icd_rule_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report",
-    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the icd_rule_check tool result from a fixture session built with the plugin's real output (1 error, 1 info on the shipped IC-001 sample, 10 checks skipped). Not a mockup.",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.2 Web UI rendering the icd_rule_check tool result from a fixture session built with the plugin's real output (1 error, 1 info on the shipped IC-001 sample, 7 checks skipped). Not a mockup.",
     "real": true,
-    "dsh_version": "dsh-v0.3.0-rc.1",
-    "captured_at": "2026-12-13T12:26:14.969Z",
+    "dsh_version": "dsh-v0.3.0-rc.2",
+    "captured_at": "2026-12-14T16:22:37.234Z",
     "viewport": "1440x900",
-    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-i/toolview-icd-20261213/session.v4.jsonl",
-    "session_id": "toolview-icd-20261213",
-    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-i/scripts/capture-real-i.mjs <token-url-file> fixtures-i/plan-icd.json",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r4/sessions/toolview-icd-20261214/session.v4.jsonl",
+    "session_id": "toolview-icd-20261214",
+    "generation_command": "DSH_HOME=<isolated> node apps/cli/lib/bin.js web --no-open --port <p>  # then node fixtures-r4/capture-r4.mjs <token-url-file> toolview-icd-20261214 icd_rule_check docs/assets/dsh-icd-rule-check-tool-card-2026-12-14.png fixtures-r4/facts/facts-icd.json",
     "selectors": {
       "tool_card": "[data-tool=\"icd_rule_check\"]",
       "card_state_ok": "[data-tool=\"icd_rule_check\"][data-state=\"ok\"]",
@@ -39,11 +39,12 @@
       "output contains \"统计：错误 1 · 提示 0 · 参考 1\", \"### error（1 条）\" and \"### info（1 条）\"",
       "output contains \"`IC-001` [急性心肌梗死 · 字段 主要诊断] 诊断编码「急性心肌梗死」不符合 ICD-10 形式\"",
       "output contains \"`IC-008` [字段 chiefComplaint]\" with the real chief-complaint finding",
-      "page contains the real final assistant summary \"核对完成：共 2 条提示（error 1 / warn 0 / info 1），另有 10 项检查未执行。\"",
-      "zero page errors; viewport 1440x900; PNG 115,232 B <= 400 KB",
-      "PNG sha256 equals the committed docs/assets copy (6389cd609097e1ad68f4400973ce08a3d2a62ad4386425d665845a501c823575)"
+      "page contains the real final assistant summary \"核对完成：发现 2 条差异（error 1 / warn 0 / info 1），另有 7 项检查未执行；明细见上方工具结果。\"",
+      "zero page errors; viewport 1440x900; PNG 124,236 B <= 400 KB",
+      "PNG sha256 equals the committed docs/assets copy (7d6080789b8f7e59e22e736eae78aaccd9203cbbbd6844a019a4af4d194f746d)"
     ],
-    "image_sha256": "6389cd609097e1ad68f4400973ce08a3d2a62ad4386425d665845a501c823575",
-    "image_bytes": 115232
+    "image_sha256": "7d6080789b8f7e59e22e736eae78aaccd9203cbbbd6844a019a4af4d194f746d",
+    "image_bytes": 124236,
+    "image_dimensions": "1440x900"
   }
 ]

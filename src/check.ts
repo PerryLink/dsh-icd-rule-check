@@ -59,8 +59,12 @@ function allProcedures(input: IcdInput): { entry: CodedEntry; role: 'principal' 
   return out
 }
 
-function locatorOf(entry: CodedEntry, role: 'principal' | 'other'): Locator {
-  const locator: Locator = { column: role === 'principal' ? '主要诊断' : '其他诊断', cell: entry.code }
+function locatorOf(entry: CodedEntry, role: 'principal' | 'other', kind: 'diagnosis' | 'procedure' = 'diagnosis'): Locator {
+  const prefix = kind === 'procedure' ? '手术' : '诊断'
+  const locator: Locator = {
+    column: role === 'principal' ? `主要${prefix}` : `其他${prefix}`,
+    cell: entry.code,
+  }
   if (entry.row !== undefined) locator.row = entry.row
   return locator
 }
@@ -258,33 +262,46 @@ function checkPrincipalCorrespondence(context: RuleContext): void {
   }
   const diagnosisPrefix = bareCode(principalDiagnosis.code).toUpperCase()
   const procedurePrefix = bareCode(principalProcedure.code).toUpperCase()
+  let matchedGroup = false
+  let procedureAllowed = false
+  let hasProcedureList = false
+  let emptyProcedureGroup = false
   for (const group of table) {
     if (typeof group.diagnosis !== 'string' && !Array.isArray(group.diagnosis)) continue
     if (!Array.isArray(group.procedures)) continue
     const diagnoses = Array.isArray(group.diagnosis) ? group.diagnosis : [group.diagnosis]
     const inGroup = diagnoses.some((value) => typeof value === 'string' && diagnosisPrefix.startsWith(value.toUpperCase()))
     if (!inGroup) continue
+    matchedGroup = true
     const allowed = group.procedures.filter((value): value is string => typeof value === 'string')
     // An empty procedure list means the group is "no operation expected here".
     if (allowed.length === 0) {
-      context.add(
-        ruleId,
-        { column: '主要手术', cell: principalProcedure.code },
-        `主要诊断为「${principalDiagnosis.code}」，按本机构对照表该组不应有主要手术操作，但填写了「${principalProcedure.code}」`,
-        '主要手术操作应与主要诊断相对应',
-        '核对主要诊断与主要手术的选择；本条的对照关系来自本机构配置',
-      )
+      emptyProcedureGroup = true
       continue
     }
-    if (allowed.some((value) => procedurePrefix.startsWith(value.toUpperCase()))) continue
+    hasProcedureList = true
+    if (allowed.some((value) => procedurePrefix.startsWith(value.toUpperCase()))) procedureAllowed = true
+  }
+  // A procedure allowed by any matching group satisfies the correspondence; report
+  // at most one finding for the pair, so overlapping groups cannot contradict one another.
+  if (!matchedGroup || procedureAllowed) return
+  if (!hasProcedureList && emptyProcedureGroup) {
     context.add(
       ruleId,
       { column: '主要手术', cell: principalProcedure.code },
-      `主要诊断「${principalDiagnosis.code}」与主要手术操作「${principalProcedure.code}」不在同一对照组内`,
+      `主要诊断为「${principalDiagnosis.code}」，按本机构对照表该组不应有主要手术操作，但填写了「${principalProcedure.code}」`,
       '主要手术操作应与主要诊断相对应',
-      '核对主要诊断与主要手术的选择；本条的对照关系来自本机构配置，配置为空时不执行',
+      '核对主要诊断与主要手术的选择；本条的对照关系来自本机构配置',
     )
+    return
   }
+  context.add(
+    ruleId,
+    { column: '主要手术', cell: principalProcedure.code },
+    `主要诊断「${principalDiagnosis.code}」与主要手术操作「${principalProcedure.code}」不在同一对照组内`,
+    '主要手术操作应与主要诊断相对应',
+    '核对主要诊断与主要手术的选择；本条的对照关系来自本机构配置，配置为空时不执行',
+  )
 }
 
 /** IC-006 — a "rule out" diagnosis must not be the principal diagnosis. */
@@ -333,13 +350,13 @@ function checkProcedureFormat(context: RuleContext): void {
   for (const { entry, role } of procedures) {
     const bare = bareCode(entry.code)
     if (bare === '') {
-      context.add(ruleId, locatorOf(entry, role), '手术操作编码为空', '手术操作编码应填写且符合 ICD-9-CM-3 形式', '补填编码')
+      context.add(ruleId, locatorOf(entry, role, 'procedure'), '手术操作编码为空', '手术操作编码应填写且符合 ICD-9-CM-3 形式', '补填编码')
       continue
     }
     if (matcher.test(bare)) continue
     context.add(
       ruleId,
-      locatorOf(entry, role),
+      locatorOf(entry, role, 'procedure'),
       `手术操作编码「${entry.code}」不符合 ICD-9-CM-3 形式`,
       `手术和操作编码应当统一使用 ICD-9-CM-3，形式为 ${pattern}`,
       '核对编码；本条只做形式核对，不校验该编码是否存在于某一版本目录中',
@@ -350,6 +367,8 @@ function checkProcedureFormat(context: RuleContext): void {
 /** IC-008 — the material states why the patient was admitted. */
 function checkChiefComplaint(context: RuleContext): void {
   const ruleId = 'IC-008'
+  const rule = ruleById(context.ruleset, ruleId)
+  const minOverlap = Math.max(1, Math.floor(paramNumber(rule, 'minOverlap', 2)))
   const value = context.input.fields.chiefComplaint
   if (value === undefined) {
     context.skip(ruleId, '材料未提供 chiefComplaint 字段，无法核对其是否与诊断列表呼应')
@@ -372,8 +391,8 @@ function checkChiefComplaint(context: RuleContext): void {
   const complaint = value.replace(/\s+/g, '')
   const hit = names.some((name) => {
     const trimmed = name.replace(/\s+/g, '')
-    if (trimmed.length < 2) return false
-    for (let length = Math.min(trimmed.length, 6); length >= 2; length--) {
+    if (trimmed.length < minOverlap) return false
+    for (let length = Math.min(trimmed.length, Math.max(6, minOverlap)); length >= minOverlap; length--) {
       for (let start = 0; start + length <= trimmed.length; start++) {
         if (complaint.includes(trimmed.slice(start, start + length))) return true
       }
@@ -510,19 +529,19 @@ function checkSymptomPrincipal(context: RuleContext): void {
   )
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkDiagnosisFormat,
-  checkDuplicateCodes,
-  checkAsteriskPairing,
-  checkAsteriskRetired,
-  checkPrincipalCorrespondence,
-  checkAdmissionCondition,
-  checkProcedureFormat,
-  checkChiefComplaint,
-  checkPrincipalPresent,
-  checkDiagnosisNames,
-  checkAdditionalCode,
-  checkSymptomPrincipal,
+const CHECKERS: readonly { rules: readonly string[]; run: (context: RuleContext) => void }[] = [
+  { rules: ['IC-001'], run: checkDiagnosisFormat },
+  { rules: ['IC-002'], run: checkDuplicateCodes },
+  { rules: ['IC-003'], run: checkAsteriskPairing },
+  { rules: ['IC-004'], run: checkAsteriskRetired },
+  { rules: ['IC-005'], run: checkPrincipalCorrespondence },
+  { rules: ['IC-006'], run: checkAdmissionCondition },
+  { rules: ['IC-007'], run: checkProcedureFormat },
+  { rules: ['IC-008'], run: checkChiefComplaint },
+  { rules: ['IC-009'], run: checkPrincipalPresent },
+  { rules: ['IC-010'], run: checkDiagnosisNames },
+  { rules: ['IC-011'], run: checkAdditionalCode },
+  { rules: ['IC-012'], run: checkSymptomPrincipal },
 ]
 
 /**
@@ -552,7 +571,19 @@ export function runCheck(input: IcdInput, ruleset: Ruleset, options: CheckOption
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  const active = (ruleId: string): boolean => !disabled.has(ruleId) && (only.size === 0 || only.has(ruleId))
+  const rawAdd = context.add
+  context.add = (ruleId, locator, found, expected, fix) => {
+    if (active(ruleId)) rawAdd(ruleId, locator, found, expected, fix)
+  }
+  const rawSkip = context.skip
+  context.skip = (ruleId, reason) => {
+    if (active(ruleId)) rawSkip(ruleId, reason)
+  }
+  for (const checker of CHECKERS) {
+    if (!checker.rules.some(active)) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -562,11 +593,6 @@ export function runCheck(input: IcdInput, ruleset: Ruleset, options: CheckOption
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))
@@ -585,5 +611,6 @@ export function runCheck(input: IcdInput, ruleset: Ruleset, options: CheckOption
     checkedAt: options.checkedAt,
     issues: context.issues,
     skipped,
+    warnings: input.warnings,
   })
 }

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png" width="100%" alt="dsh-icd-rule-check 真实工具结果卡片：DeepSeek Harness Web UI 中 icd_rule_check 工具调用展开后的输入参数与输出核对报告">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-tool-card-2026-12-14.png" width="100%" alt="dsh-icd-rule-check 真实工具结果卡片：DeepSeek Harness Web UI 中 icd_rule_check 工具调用展开后的输入参数与输出核对报告">
 
-<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>icd_rule_check</code> 工具结果的真实渲染——输入为病案首页编码记录文件路径，输出为工具真实返回的 Markdown 核对报告（1 条 error、1 条 info、10 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
+<sub>真实截图（2026-12-14，DSH <code>dsh-v0.3.0-rc.2</code>）：Web UI 对 <code>icd_rule_check</code> 工具结果的真实渲染——输入为病案首页编码记录文件路径，输出为工具真实返回的 Markdown 核对报告（1 条 error、1 条 info、7 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-icd-rule-check
 
@@ -12,7 +12,7 @@
 
 面向病案编码员与质控科的 DeepSeek Harness 检查插件：规则包逐条引用公开条款原文，只列材料与条款之间的字面差异，不判合规、不认定责任、不查编码目录、不改原件。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.2`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -82,7 +82,7 @@ dsh plugin --profile <name> add dsh-icd-rule-check
    node samples/quickstart/run.mjs --check
    ```
 
-   真实截图 `docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png` 为 DSH v0.3.0-rc.1 Web UI 对 `icd_rule_check` 工具结果的真实渲染（会话由真实工具输出构造成 fixture，在隔离 `DSH_HOME` 中采集，2026-12-13）；样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`。其余配图（结构图、程序化 hero 横幅、演示图）仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成，可重复执行。
+   真实截图 `docs/assets/dsh-icd-rule-check-tool-card-2026-12-14.png` 为 DSH v0.3.0-rc.2 Web UI 对 `icd_rule_check` 工具结果的真实渲染（会话由真实工具输出构造成 fixture，在隔离 `DSH_HOME` 中采集，2026-12-14）；样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`。其余配图（结构图、程序化 hero 横幅、演示图）仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成，可重复执行。
 
 **卸载**：`dsh plugin --profile <name> remove dsh-icd-rule-check`（或从 profile patch 删掉该行）。
 
@@ -158,6 +158,8 @@ dsh plugin --profile <name> add dsh-icd-rule-check
 | 同一个诊断编码被列了两次。 | `IC-002` 会报出重复出现的编码，按「同一诊断被列两次」处理。本条封顶 `warn`：未找到明文规定不得重复，其依据是原则性条款，因此只把该行提示出来供复核，不作阻断。 |
 | 主要诊断是 T82 系列并发症，诊断列表里没有其他诊断。 | `IC-011` 会报出该行。主要诊断落在 T80-T88 系列时，它只核对诊断列表中是否存在除主要诊断以外的其他诊断：条文要求「另编码」对该并发症进行说明，但未规定应另编哪一条，本条不代为决定，那属于编码员与所用目录的判断。 |
 | `IC-005` 在我们的导出上从来不报任何东西，是不是说明主要手术与主要诊断相符？ | 不是。`IC-005` 出厂时 `correspondence` 对照表为空，它会在 `skipped` 里说明未配置对照表；那里的空结果不等于通过。按本机构的诊断→手术分组把 `correspondence` 填上（`procedures` 为空列表表示该组不应有主要手术），本条才开始比对。 |
+
+- **报告附带解析提示** —— 工具输出还包含 `warnings` 字段（ReportView 与 `reportJson` 均带），汇集材料读取阶段的非致命提示（未知列名、无法解析的时间戳、缺字段等）；没有提示时是空数组。
 
 ## 配置
 
@@ -275,7 +277,7 @@ admissionCondition:
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。已声明 `engines.dsh`：`>=0.2.1-0 <0.3.0`，0.2.1 起由宿主单独裁决 |
+| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。已声明 `engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`，0.2.1 起由宿主单独裁决 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量校验整个目录时建议 `ptc`，schema 成本只付一次 |

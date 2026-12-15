@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-icd-rule-check: a chamada icd_rule_check expandida na interface web do DeepSeek Harness, com os seus argumentos de entrada e o relatório de saída">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-icd-rule-check/main/docs/assets/dsh-icd-rule-check-tool-card-2026-12-14.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-icd-rule-check: a chamada icd_rule_check expandida na interface web do DeepSeek Harness, com os seus argumentos de entrada e o relatório de saída">
 
-<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representação da interface web do resultado de <code>icd_rule_check</code> — o caminho do registo de episódio codificado como entrada e o relatório Markdown real da ferramenta como saída (1 error, 1 info, 10 verificações não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
+<sub>Captura real (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): representação da interface web do resultado de <code>icd_rule_check</code> — o caminho do registo de episódio codificado como entrada e o relatório Markdown real da ferramenta como saída (1 error, 1 info, 7 verificações não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-icd-rule-check
 
@@ -12,7 +12,7 @@ Versão atual `0.2.23`.
 
 Um verificador do DeepSeek Harness para codificadores médicos e controle de qualidade: o pacote de regras cita textualmente suas cláusulas públicas, relata apenas diferenças literais frente às cláusulas citadas, e nunca decide conformidade, não atribui responsabilidade, não procura códigos num catálogo nem toca no seu original.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -82,7 +82,7 @@ dsh plugin --profile <name> add dsh-icd-rule-check
    node samples/quickstart/run.mjs --check
    ```
 
-   A captura real `docs/assets/dsh-icd-rule-check-tool-card-2026-12-13.png` é a representação da interface web do DSH v0.3.0-rc.1 do resultado de `icd_rule_check` (a sessão é um fixture construído a partir da saída real da ferramenta e capturado num `DSH_HOME` isolado, 2026-12-13); a entrada do exemplo está em `samples/quickstart/input/` e a saída esperada em `samples/quickstart/expected/result.json`. As restantes imagens (diagrama de estrutura, banner hero programático, demo) continuam a ser geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) e podem ser reexecutadas.
+   A captura real `docs/assets/dsh-icd-rule-check-tool-card-2026-12-14.png` é a representação da interface web do DSH v0.3.0-rc.2 do resultado de `icd_rule_check` (a sessão é um fixture construído a partir da saída real da ferramenta e capturado num `DSH_HOME` isolado, 2026-12-14); a entrada do exemplo está em `samples/quickstart/input/` e a saída esperada em `samples/quickstart/expected/result.json`. As restantes imagens (diagrama de estrutura, banner hero programático, demo) continuam a ser geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) e podem ser reexecutadas.
 
 **Desinstalar**: `dsh plugin --profile <name> remove dsh-icd-rule-check` (ou remova a linha do patch de perfil).
 
@@ -158,6 +158,8 @@ Saída:
 | O mesmo código de diagnóstico aparece listado duas vezes. | `IC-002` reporta o código repetido e trata-o como o mesmo diagnóstico listado duas vezes. Está limitada a `warn`: não foi encontrada nenhuma cláusula que proíba a repetição com essas palavras, por isso a sua base é um princípio e assinala a linha para revisão em vez de bloquear. |
 | O diagnóstico principal é uma complicação da série T82 e não há mais nenhum diagnóstico. | `IC-011` reporta essa linha. Com um diagnóstico principal na série T80-T88 pergunta apenas se existe algum outro diagnóstico além do principal: a cláusula exige um código adicional que descreva a complicação, mas não diz qual, por isso a regra não o escolhe; isso pertence ao codificador e ao catálogo em uso. |
 | O `IC-005` nunca reporta nada na nossa exportação — isso significa que o procedimento principal corresponde ao diagnóstico principal? | Não. O `IC-005` é distribuído com a sua tabela `correspondence` vazia, pelo que se declara em `skipped` com o motivo de a tabela não estar configurada; uma lista de diferenças vazia aí não é uma aprovação. Preencha `correspondence` com os seus próprios agrupamentos diagnóstico→procedimento —uma lista `procedures` vazia significa que esse grupo não deve ter procedimento principal— e a regra começa a comparar. |
+
+- **Os relatórios trazem avisos de leitura** — a saída da ferramenta inclui também um campo `warnings` (na vista e em `reportJson`) com avisos não fatais ao ler o material (colunas desconhecidas, datas/horas ilegíveis, campos em falta, etc.); é um vetor vazio quando não há avisos.
 
 ## Configuração
 
@@ -286,7 +288,7 @@ O registo completo de verificação de cláusulas (incluindo fontes verificadas 
 
 | Superfície | Estado |
 |---|---|
-| Harness | Faixa de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificada para aceitar tanto `0.2.0-rc.2` quanto `0.2.1-rc.2`. **`engines.dsh` é declarado como `>=0.2.1-0 <0.3.0`** e o host o aplica desde 0.2.1 |
+| Harness | Faixa de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificada para aceitar tanto `0.2.0-rc.2` quanto `0.2.1-rc.2`. **`engines.dsh` é declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`** e o host o aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamada ao modelo) |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para um lote de registos use `ptc`, o custo do esquema é pago uma vez |
