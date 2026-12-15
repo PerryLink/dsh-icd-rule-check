@@ -6,7 +6,7 @@
 
 # dsh-icd-rule-check
 
-Current version `0.2.23`.
+Current version `0.2.24`.
 
 **Check one coded inpatient episode for ICD-10 and ICD-9-CM-3 code form, duplicates, dagger/asterisk pairing and field completeness — and get back a list of what is inconsistent, where, and what to fix.**
 
