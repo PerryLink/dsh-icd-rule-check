@@ -6,18 +6,18 @@
 
 # dsh-icd-rule-check
 
-वर्तमान संस्करण `0.2.24`।
+वर्तमान संस्करण `0.2.25`।
 
 **एक कोडित इनपेशेंट प्रकरण के ICD-10 और ICD-9-CM-3 कूट-रूप, दोहराव, डैगर/एस्टरिस्क युग्मन और फ़ील्ड पूर्णता की जाँच करें — और पाएँ कि क्या असंगत है, कहाँ है और क्या सुधारना है।**
 
 DeepSeek Harness के लिए मेडिकल कोडर और गुणवत्ता-नियंत्रण कर्मचारियों हेतु जाँच प्लगइन: नियम-पैक अपने सार्वजनिक खंडों को शब्दशः उद्धृत करता है, उद्धृत खंडों के सामने केवल शाब्दिक अंतर बताता है, और कभी अनुपालन का निर्णय नहीं देता, उत्तरदायित्व नहीं ठहराता, कूट-सूची में कूट नहीं खोजता और आपका मूल नहीं बदलता।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-icd-rule-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-icd-rule-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-icd-rule-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-icd-rule-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#संगतता)
