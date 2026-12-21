@@ -6,7 +6,7 @@
 
 # dsh-icd-rule-check
 
-Versão atual `0.2.26`.
+Versão atual `0.2.27`.
 
 **Verifique a forma ICD-10 e ICD-9-CM-3, duplicatas, o emparelhamento punhal/asterisco e a completude dos campos de um episódio codificado — e receba uma lista do que está inconsistente, onde e o que corrigir.**
 
