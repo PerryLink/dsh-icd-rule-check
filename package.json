@@ -1,7 +1,7 @@
 {
   "name": "dsh-icd-rule-check",
   "version": "0.2.27",
-  "description": "ICD 合并编码与星剑号配对提示（依据 GB/T 14396-2016 与公开的 ICD 使用说明，仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 纯本地只读病案编码核查插件，按 GB/T 14396-2016 与病案首页规范核对 ICD-10、ICD-9-CM-3 形态、星剑号配对、重复编码与必填项并输出差异清单",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -29,7 +29,8 @@
     "docs/assets/quickstart.png",
     "docs/assets/dsh-icd-rule-check-tool-card-2026-12-14.png",
     "samples",
-    "TROUBLESHOOTING.md"
+    "TROUBLESHOOTING.md",
+    "docs/*.md"
   ],
   "scripts": {
     "check": "pnpm run typecheck && pnpm test && pnpm run check:citations && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile",
@@ -70,8 +71,9 @@
     "dsh",
     "dsh-plugin",
     "cordis",
-    "icd",
-    "rule"
+    "icd-10",
+    "icd-9-cm-3",
+    "medical-coding"
   ],
   "author": {
     "name": "PerryLink"
