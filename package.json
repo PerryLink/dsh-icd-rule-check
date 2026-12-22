@@ -1,6 +1,6 @@
 {
   "name": "dsh-icd-rule-check",
-  "version": "0.2.27",
+  "version": "0.2.28",
   "description": "DeepSeek Harness 纯本地只读病案编码核查插件，按 GB/T 14396-2016 与病案首页规范核对 ICD-10、ICD-9-CM-3 形态、星剑号配对、重复编码与必填项并输出差异清单",
   "type": "module",
   "main": "lib/index.mjs",
