@@ -28,6 +28,13 @@ dsh plugin --profile <name> add dsh-icd-rule-check
 dsh plugin --profile <name> add github:PerryLink/dsh-icd-rule-check
 ```
 
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/IC-001-unsafe.json`，零准备直接可测)*
+
+
 2. 在 profile patch 中启用插件（默认即可运行，自动使用随包 `rules/icd-rule-check.yaml`）：
 
 ```yaml
@@ -39,11 +46,16 @@ dsh plugin --profile <name> add github:PerryLink/dsh-icd-rule-check
 3. 验证插件已加载，并用仓库自带样例运行一次（需先执行 `pnpm run build` 生成 `lib/`）：
 
 ```sh
+# macOS / Linux
 dsh --profile <name> --dump-config | grep 'dsh-icd-rule-check'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'dsh-icd-rule-check'
 node samples/quickstart/run.mjs --check
 ```
 
 样例输入位于 `samples/quickstart/input/`，期望结果位于 `samples/quickstart/expected/result.json`。卸载请执行 `dsh plugin --profile <name> remove dsh-icd-rule-check`。
+
+**首跑对话示例**：*「用 `dsh-icd-rule-check` 检查 `samples/quickstart/input/` 下的病案编码样例，列出命中的 ICD 规则与修正建议。」*
 
 ## 核心能力
 

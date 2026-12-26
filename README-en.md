@@ -28,6 +28,13 @@ dsh plugin --profile <name> add dsh-icd-rule-check
 dsh plugin --profile <name> add github:PerryLink/dsh-icd-rule-check
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/IC-001-unsafe.json`)*
+
+
 2. Enable it in your profile patch (works out of the box with `rules/icd-rule-check.yaml`):
 
 ```yaml
@@ -39,11 +46,16 @@ dsh plugin --profile <name> add github:PerryLink/dsh-icd-rule-check
 3. Verify registration and run the bundled sample (run `pnpm run build` first to emit `lib/`):
 
 ```sh
+# macOS / Linux
 dsh --profile <name> --dump-config | grep 'dsh-icd-rule-check'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'dsh-icd-rule-check'
 node samples/quickstart/run.mjs --check
 ```
 
 Sample inputs live in `samples/quickstart/input/` and expected output in `samples/quickstart/expected/result.json`. Uninstall via `dsh plugin --profile <name> remove dsh-icd-rule-check`.
+
+**First-run chat prompt:** *"Check the bundled coding fixture under `samples/quickstart/input/` with `dsh-icd-rule-check` and list triggered ICD rule findings."*
 
 ## Core Capabilities
 
